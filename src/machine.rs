@@ -17,6 +17,14 @@ pub fn machine() -> Result<MachineSnapshot, AuthoringError> {
     machine.add(&network)?;
 
     let firewall = Vm::hermit_firewall("sys-firewall", &network)?;
+    firewall.set_firewall_parameters(crate::model::FirewallParameters {
+        version: 1,
+        active_global: 4096,
+        active_per_client: 1024,
+        retained_global: 8192,
+        retained_per_client: 2048,
+        report_interval_seconds: 30,
+    })?;
     firewall.set_autostart(true);
     firewall.set_feature("ipv6", "1")?;
     machine.add(&firewall)?;
