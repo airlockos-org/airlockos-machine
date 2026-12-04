@@ -103,6 +103,7 @@ dependencies = [
 name = "airlock-machine-planning"
 version = "0.1.0"
 dependencies = [
+ "serde",
  "vstd",
 ]
 
