@@ -3,7 +3,8 @@
 use crate::{
     components,
     model::{
-        AuthoringError, GiB, HermitApplication, HostPlatform, Machine, MachineSnapshot, MiB, Vm,
+        AuthoringError, GiB, HermitApplication, HostPlatform, Machine, MachineSnapshot, MiB,
+        SettingsRead, Vm,
     },
 };
 
@@ -51,6 +52,15 @@ pub fn machine() -> Result<MachineSnapshot, AuthoringError> {
     clipboard.set_autostart(true);
     machine.add(&clipboard)?;
     components::clipboard::connect(&gui, &clipboard);
+
+    machine.allow_settings_read(&gui, &network, SettingsRead::Manager)?;
+    machine.allow_settings_read(&gui, &firewall, SettingsRead::Manager)?;
+    machine.allow_settings_read(&gui, &recovery, SettingsRead::Manager)?;
+    machine.allow_settings_read(&gui, &home, SettingsRead::Manager)?;
+    machine.allow_settings_read(&gui, &gui, SettingsRead::Manager)?;
+    machine.allow_settings_read(&gui, &controller, SettingsRead::Manager)?;
+    machine.allow_settings_read(&gui, &assistant, SettingsRead::Manager)?;
+    machine.allow_settings_read(&gui, &clipboard, SettingsRead::Manager)?;
 
     machine.set_host(&gui, &firewall, &controller);
     machine.set_updates_proxy(&recovery);
