@@ -12,6 +12,7 @@ use crate::{
 pub fn machine() -> Result<MachineSnapshot, AuthoringError> {
     let mut machine = Machine::default();
     machine.set_host_platform(HostPlatform::UsbLab);
+    machine.set_keyboard_layout("us")?;
 
     let network = Vm::network("sys-net", GiB(2))?;
     network.set_feature("ipv6", "1")?;
