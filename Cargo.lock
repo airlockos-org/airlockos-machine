@@ -35,6 +35,7 @@ dependencies = [
  "airlock-build",
  "airlock-diagnostics",
  "airlock-firewall-parameters",
+ "airlock-fs",
  "airlock-machine-core",
  "airlock-machine-planning",
  "airlock-nix-core",
